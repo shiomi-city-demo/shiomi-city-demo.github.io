@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "shiomi_akiya_desk",
+      "front_man": "shiomi_desk",
+      "aliases": [
+        "shiomi_akiya_desk",
+        "shiomi_desk"
+      ],
+      "url": "shiomi_akiya_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

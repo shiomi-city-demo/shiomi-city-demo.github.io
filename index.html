@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shiomi City 汐見市 · Moving here (fictional demo town)</title>
+  <meta name="description" content="Shiomi City is a fictional seaside city in Japan, made for the Engawa demo. See its empty houses, run its relocation support rules for your household, and talk to its desk.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body class="town">
+  <a class="skip" href="#houses">Skip to the houses</a>
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="#top" aria-label="Shiomi City, top of the page">
+        <img src="favicon.svg" alt="" width="34" height="34">
+        <span class="brand-name">Shiomi City</span>
+        <span class="brand-ja" lang="ja">汐見市</span>
+      </a>
+      <span class="badge">Fictional demo town</span>
+      <nav class="topnav" aria-label="On this page">
+        <a href="#houses">Houses</a>
+        <a href="#support">Support</a>
+        <a href="#estimate">Estimate</a>
+        <a href="#life">Life</a>
+        <a href="#desk">Desk</a>
+        <a href="#assistant" class="topnav-ask">Ask</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top" aria-labelledby="town-title">
+    <div class="hero-sky">
+      <div class="wrap hero-row">
+      <div class="hero-copy">
+        <p class="eyebrow">Seaside city · 41,000 people · 2 h from Tokyo</p>
+        <h1 id="town-title">Shiomi City <span lang="ja">汐見市</span></h1>
+        <p class="tagline">A fishing port, a city hospital, and the sea at the end of the street.</p>
+        <div class="hero-actions">
+          <a class="button" href="#houses">See the houses</a>
+          <a class="button ghost" href="#estimate">Work out my support</a>
+        </div>
+      </div>
+      <aside class="glance" aria-label="At a glance">
+        <p class="eyebrow">At a glance</p>
+        <dl>
+          <div><dt>5 houses for sale</dt><dd class="num">from ¥1.2M</dd></div>
+          <div><dt>Relocation grant</dt><dd class="num">¥600k + ¥300k a child</dd></div>
+          <div><dt>Akiya repair aid</dt><dd class="num">a third, up to ¥500k</dd></div>
+          <div><dt>The desk replies in</dt><dd class="num">2 working days</dd></div>
+        </dl>
+      </aside>
+      </div>
+    </div>
+    <div class="hero-land">
+      <img src="img/hero.svg" alt="A hillside town above a bay with a lighthouse and fishing boats" width="1600" height="360">
+    </div>
+    <div class="deck" aria-hidden="true"></div>
+  </section>
+
+  <nav class="wrap steps" aria-label="How moving here works">
+    <ol>
+      <li><a href="#houses"><span class="step-num">1</span><span><strong>Look at houses</strong><small>5 for sale now</small></span></a></li>
+      <li><a href="#estimate"><span class="step-num">2</span><span><strong>Check your support</strong><small>Our rules, run in your browser</small></span></a></li>
+      <li><a href="#desk"><span class="step-num">3</span><span><strong>Talk to the desk</strong><small>Reply within 2 working days</small></span></a></li>
+      <li><a href="#life"><span class="step-num">4</span><span><strong>Come and stay</strong><small>Try a week before you decide</small></span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="section wrap" id="houses" aria-labelledby="houses-title">
+      <div class="section-head">
+        <p class="eyebrow">Akiya bank <span lang="ja">空き家バンク</span></p>
+        <h2 id="houses-title">Empty houses for sale</h2>
+        <p class="lead">Asking prices from the owners. Repair costs are the town's estimate after an inspection. You can ask about any house without registering.</p>
+      </div>
+      <div class="house-grid">
+        <article class="house-card" id="house-SM-02">
+          <div class="house-picture">
+            <img src="img/house-SM-02.svg" alt="Family house with a glimpse of the sea" width="448" height="292" loading="lazy">
+            <span class="house-id">SM-02</span>
+            <span class="house-status available">For sale</span>
+          </div>
+          <div class="house-body">
+            <h3>Family house with a glimpse of the sea</h3>
+            <p class="house-meta">Built 1988 · 4LDK · 108 m² house · 190 m² land</p>
+            <dl class="house-money">
+              <div><dt>Price</dt><dd class="num">¥4,200,000</dd></div>
+              <div><dt>Repairs</dt><dd class="num">¥1,600,000</dd></div>
+              <div class="total"><dt>Total</dt><dd class="num">¥5,800,000</dd></div>
+            </dl>
+            <p class="house-repairs">Salt-damaged window frames, bathroom.</p>
+            <dl class="house-distances">
+              <div><dt>School</dt><dd>0.9 km</dd></div>
+              <div><dt>Station</dt><dd>1.3 km</dd></div>
+              <div><dt>Clinic</dt><dd>0.4 km</dd></div>
+            </dl>
+            <ul class="house-features"><li class="chip">Sea view</li><li class="chip">Parking</li></ul>
+            <div class="house-actions">
+              <button type="button" class="primary small" data-estimate-house="SM-02">My support for this house</button>
+              <button type="button" class="secondary small" data-ask-house="SM-02">Ask the desk</button>
+            </div>
+          </div>
+        </article>
+        <article class="house-card" id="house-SM-05">
+          <div class="house-picture">
+            <img src="img/house-SM-05.svg" alt="Old fisherman&#39;s house by the port" width="448" height="292" loading="lazy">
+            <span class="house-id">SM-05</span>
+            <span class="house-status available">For sale</span>
+          </div>
+          <div class="house-body">
+            <h3>Old fisherman&#39;s house by the port</h3>
+            <p class="house-meta">Built 1974 · 6DK · 126 m² house · 160 m² land</p>
+            <dl class="house-money">
+              <div><dt>Price</dt><dd class="num">¥1,500,000</dd></div>
+              <div><dt>Repairs</dt><dd class="num">¥4,400,000</dd></div>
+              <div class="total"><dt>Total</dt><dd class="num">¥5,900,000</dd></div>
+            </dl>
+            <p class="house-repairs">Roof, salt damage on the walls, kitchen and bath.</p>
+            <dl class="house-distances">
+              <div><dt>School</dt><dd>0.5 km</dd></div>
+              <div><dt>Station</dt><dd>1.8 km</dd></div>
+              <div><dt>Clinic</dt><dd>0.6 km</dd></div>
+            </dl>
+            <ul class="house-features"><li class="chip">Sea view</li></ul>
+          <p class="hazard"><strong>Hazard map:</strong> Inside the tsunami flood zone (up to 2 m on the city&#39;s hazard map).</p>
+            <div class="house-actions">
+              <button type="button" class="primary small" data-estimate-house="SM-05">My support for this house</button>
+              <button type="button" class="secondary small" data-ask-house="SM-05">Ask the desk</button>
+            </div>
+          </div>
+        </article>
+        <article class="house-card" id="house-SM-08">
+          <div class="house-picture">
+            <img src="img/house-SM-08.svg" alt="Quiet house in the hillside district" width="448" height="292" loading="lazy">
+            <span class="house-id">SM-08</span>
+            <span class="house-status available">For sale</span>
+          </div>
+          <div class="house-body">
+            <h3>Quiet house in the hillside district</h3>
+            <p class="house-meta">Built 1999 · 4LDK · 112 m² house · 230 m² land</p>
+            <dl class="house-money">
+              <div><dt>Price</dt><dd class="num">¥7,900,000</dd></div>
+              <div><dt>Repairs</dt><dd class="num">¥400,000</dd></div>
+              <div class="total"><dt>Total</dt><dd class="num">¥8,300,000</dd></div>
+            </dl>
+            <p class="house-repairs">Cleaning and a new water heater.</p>
+            <dl class="house-distances">
+              <div><dt>School</dt><dd>1.6 km</dd></div>
+              <div><dt>Station</dt><dd>2.4 km</dd></div>
+              <div><dt>Clinic</dt><dd>1.1 km</dd></div>
+            </dl>
+            <ul class="house-features"><li class="chip">Parking</li><li class="chip">Garden</li></ul>
+            <div class="house-actions">
+              <button type="button" class="primary small" data-estimate-house="SM-08">My support for this house</button>
+              <button type="button" class="secondary small" data-ask-house="SM-08">Ask the desk</button>
+            </div>
+          </div>
+        </article>
+        <article class="house-card" id="house-SM-09">
+          <div class="house-picture">
+            <img src="img/house-SM-09.svg" alt="Garden house on the hill, above the flood zone" width="448" height="292" loading="lazy">
+            <span class="house-id">SM-09</span>
+            <span class="house-status available">For sale</span>
+          </div>
+          <div class="house-body">
+            <h3>Garden house on the hill, above the flood zone</h3>
+            <p class="house-meta">Built 1982 · 5DK · 121 m² house · 280 m² land</p>
+            <dl class="house-money">
+              <div><dt>Price</dt><dd class="num">¥3,300,000</dd></div>
+              <div><dt>Repairs</dt><dd class="num">¥2,700,000</dd></div>
+              <div class="total"><dt>Total</dt><dd class="num">¥6,000,000</dd></div>
+            </dl>
+            <p class="house-repairs">Kitchen, bath, outer walls.</p>
+            <dl class="house-distances">
+              <div><dt>School</dt><dd>2.4 km</dd></div>
+              <div><dt>Station</dt><dd>2.9 km</dd></div>
+              <div><dt>Clinic</dt><dd>1.4 km</dd></div>
+            </dl>
+            <ul class="house-features"><li class="chip">Garden</li><li class="chip">Parking</li></ul>
+            <div class="house-actions">
+              <button type="button" class="primary small" data-estimate-house="SM-09">My support for this house</button>
+              <button type="button" class="secondary small" data-ask-house="SM-09">Ask the desk</button>
+            </div>
+          </div>
+        </article>
+        <article class="house-card" id="house-SM-12">
+          <div class="house-picture">
+            <img src="img/house-SM-12.svg" alt="Small one-storey house in the old town" width="448" height="292" loading="lazy">
+            <span class="house-id">SM-12</span>
+            <span class="house-status available">For sale</span>
+          </div>
+          <div class="house-body">
+            <h3>Small one-storey house in the old town</h3>
+            <p class="house-meta">Built 1969 · 3DK · 68 m² house · 150 m² land</p>
+            <dl class="house-money">
+              <div><dt>Price</dt><dd class="num">¥1,200,000</dd></div>
+              <div><dt>Repairs</dt><dd class="num">¥3,400,000</dd></div>
+              <div class="total"><dt>Total</dt><dd class="num">¥4,600,000</dd></div>
+            </dl>
+            <p class="house-repairs">Floors, roof, plumbing.</p>
+            <dl class="house-distances">
+              <div><dt>School</dt><dd>1.1 km</dd></div>
+              <div><dt>Station</dt><dd>0.9 km</dd></div>
+              <div><dt>Clinic</dt><dd>0.3 km</dd></div>
+            </dl>
+            <ul class="house-features"><li class="chip">Garden</li></ul>
+          <p class="hazard"><strong>Hazard map:</strong> Inside the tsunami flood zone (up to 1 m on the city&#39;s hazard map).</p>
+            <div class="house-actions">
+              <button type="button" class="primary small" data-estimate-house="SM-12">My support for this house</button>
+              <button type="button" class="secondary small" data-ask-house="SM-12">Ask the desk</button>
+            </div>
+          </div>
+        </article>
+        <article class="house-card is-negotiating" id="house-SM-15">
+          <div class="house-picture">
+            <img src="img/house-SM-15.svg" alt="Recent house near the harbour park" width="448" height="292" loading="lazy">
+            <span class="house-id">SM-15</span>
+            <span class="house-status negotiating">Under negotiation</span>
+          </div>
+          <div class="house-body">
+            <h3>Recent house near the harbour park</h3>
+            <p class="house-meta">Built 2008 · 3LDK · 95 m² house · 180 m² land</p>
+            <dl class="house-money">
+              <div><dt>Price</dt><dd class="num">¥9,800,000</dd></div>
+              <div><dt>Repairs</dt><dd class="num">¥0</dd></div>
+              <div class="total"><dt>Total</dt><dd class="num">¥9,800,000</dd></div>
+            </dl>
+            <p class="house-repairs">Ready to move into.</p>
+            <dl class="house-distances">
+              <div><dt>School</dt><dd>0.7 km</dd></div>
+              <div><dt>Station</dt><dd>1.5 km</dd></div>
+              <div><dt>Clinic</dt><dd>0.5 km</dd></div>
+            </dl>
+            <ul class="house-features"><li class="chip">Parking</li><li class="chip">Sea view</li></ul>
+            <div class="house-actions">
+              <button type="button" class="primary small" data-estimate-house="SM-15">My support for this house</button>
+              <button type="button" class="secondary small" data-ask-house="SM-15">Ask the desk</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="support" aria-labelledby="support-title">
+      <div class="section-head">
+        <p class="eyebrow">Relocation support <span lang="ja">移住支援</span></p>
+        <h2 id="support-title">What the town gives people who move here</h2>
+        <p class="lead">These are the town's rules as published. The same rules are in <a href="js/town-data.js">js/town-data.js</a>, so this page, our assistant and any site you trust can run them for you.</p>
+      </div>
+      <div class="card table-wrap rules-card">
+        <table class="rules">
+          <thead>
+            <tr><th scope="col">Programme</th><th scope="col">How much</th><th scope="col">Who can get it</th><th scope="col">What you agree to</th></tr>
+          </thead>
+          <tbody>
+            <tr id="program-relocation_grant">
+              <th scope="row"><span class="program-name">Relocation grant</span><span class="program-ja" lang="ja">移住支援金</span><small>For households moving from Tokyo&#39;s 23 wards who take a local job or start a business here.</small></th>
+              <td class="program-amount"><strong class="num">¥600,000</strong><small>per household (¥300,000 if you move alone)</small><small>plus ¥300,000 for each child under 18</small></td>
+              <td><ul><li>Lived in, or commuted to, Tokyo&#39;s 23 wards for at least 5 of the last 10 years</li><li>Including the whole year just before the move</li><li>Someone in the household takes a job listed on the prefecture&#39;s job site, or starts a business with the prefecture&#39;s startup grant</li></ul></td>
+              <td><p>Live here for 5 years. Leave within 3 years and you repay all of it; within 5 years, half.</p><small>Apply between 3 months and 1 year after moving in.</small></td>
+            </tr>
+            <tr id="program-young_family_home">
+              <th scope="row"><span class="program-name">Young family home aid</span><span class="program-ja" lang="ja">子育て世帯住宅取得補助</span><small>10% of the price of a house bought by a family with a child under 15, up to 1,000,000 yen.</small></th>
+              <td class="program-amount"><strong class="num">10%</strong><small>of the price, up to ¥1,000,000</small></td>
+              <td><ul><li>At least one child under 15 moves in with you</li></ul></td>
+              <td><p>Live in the house for 5 years, or repay it.</p><small>Apply within 3 months of buying the house.</small></td>
+            </tr>
+            <tr id="program-akiya_repair">
+              <th scope="row"><span class="program-name">Akiya repair aid</span><span class="program-ja" lang="ja">空き家改修補助</span><small>A third of the repair cost of a house from this akiya bank, up to 500,000 yen.</small></th>
+              <td class="program-amount"><strong class="num">A third</strong><small>of the repair cost, up to ¥500,000</small></td>
+              <td><p>Anyone who buys a house from this akiya bank</p></td>
+              <td><p>Use a builder based in Shiomi.</p><small>Apply before the repair work starts.</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="benefits">
+        <h3>Also for every family</h3>
+        <ul>
+          <li>Children&#39;s medical costs are free up to age 18.</li>
+          <li>No waiting list for nursery places (April 2026).</li>
+          <li>Free swimming lessons at the city pool for primary school children.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="estimate" aria-labelledby="estimate-title">
+      <div class="section-head">
+        <p class="eyebrow">Your estimate</p>
+        <h2 id="estimate-title">Work out your support</h2>
+        <p class="lead">Answer five questions. The town's rules run here, in your browser. Nothing you type leaves this page.</p>
+      </div>
+      <div class="estimate-layout">
+        <form id="estimate-form" class="card estimate-form" novalidate>
+          <div class="field-pair">
+            <div class="field">
+              <label for="est-adults">Adults moving</label>
+              <select id="est-adults" name="adults">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="est-children">Children's ages</label>
+              <input id="est-children" name="children" inputmode="numeric" autocomplete="off" placeholder="such as 3, 7" value="3, 7">
+            </div>
+          </div>
+          <div class="field">
+            <label for="est-years">Years lived in, or commuting to, Tokyo's 23 wards (of the last 10)</label>
+            <input id="est-years" name="years" type="number" min="0" max="10" value="6">
+          </div>
+          <label class="check"><input type="checkbox" name="lastYear" checked> <span>Including the whole year just before the move</span></label>
+          <fieldset class="field">
+            <legend>Work after the move</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="work" value="local_job" checked> Take a local job</label>
+              <label><input type="radio" name="work" value="remote_only"> Keep my job, work remotely</label>
+              <label><input type="radio" name="work" value="startup"> Start a business here</label>
+              <label><input type="radio" name="work" value="undecided"> Not decided</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="est-house">House</label>
+            <select id="est-house" name="house">
+              <option value="">No house yet, household support only</option>
+              <option value="SM-02">SM-02 · Family house with a glimpse of the sea</option>
+              <option value="SM-05">SM-05 · Old fisherman&#39;s house by the port</option>
+              <option value="SM-08">SM-08 · Quiet house in the hillside district</option>
+              <option value="SM-09">SM-09 · Garden house on the hill, above the flood zone</option>
+              <option value="SM-12">SM-12 · Small one-storey house in the old town</option>
+              <option value="SM-15">SM-15 · Recent house near the harbour park</option>
+            </select>
+          </div>
+          <button class="primary" type="submit">Work it out</button>
+        </form>
+        <div class="card estimate-result" id="estimate-result" aria-live="polite">
+          <p class="placeholder">Your estimate shows here: each programme, whether you qualify, and what a house would cost you after support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="life" aria-labelledby="life-title">
+      <div class="section-head">
+        <p class="eyebrow">Life here <span lang="ja">海の町のくらし</span></p>
+        <h2 id="life-title">What daily life is like</h2>
+      </div>
+      <div class="life-grid">
+        <article class="life-card"><h3>Schools</h3><p>9 elementary schools, 4 junior high schools and 2 high schools. Every listing gives the walk to its elementary school.</p></article>
+        <article class="life-card"><h3>Doctors</h3><p>Shiomi City Hospital has a children&#39;s department and a 24-hour emergency room. There are 30 clinics in the city.</p></article>
+        <article class="life-card"><h3>Getting around</h3><p>Buses run every 20 minutes in the centre. Outside the centre a car helps. Limited express trains reach Tokyo in about 2 hours.</p></article>
+        <article class="life-card"><h3>Sea and safety</h3><p>Parts of the coast are in the tsunami flood zone. Each listing shows its result on the city&#39;s hazard map, and every district has a marked evacuation route.</p></article>
+        <article class="life-card"><h3>Work</h3><p>The port, fish processing, tourism and care homes hire all year; their jobs are listed on the prefecture&#39;s job site. The city holds a job fair every month.</p></article>
+        <article class="life-card"><h3>Neighbours</h3><p>Neighbourhood association dues are 3,600 yen a year. The summer port festival needs helpers.</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="desk" aria-labelledby="desk-title">
+      <div class="section-head">
+        <p class="eyebrow">Shiomi Move-In Desk <span lang="ja">汐見市 移住サポートデスク</span></p>
+        <h2 id="desk-title">Talk to the desk</h2>
+        <p class="lead">City Hall, 1st floor. Weekdays 8:30-17:15, and online on Saturdays (Japan time). Japanese and English. We reply within 2 working days.</p>
+      </div>
+      <div class="desk-layout">
+        <form id="desk-form" class="card desk-form" novalidate>
+          <p id="desk-from" class="from-note" hidden>Engawa opened this form for you with the topic and the house filled in. It sent nothing about you: type your details below only if you want to.</p>
+          <div class="field-pair">
+            <div class="field">
+              <label for="desk-topic">About</label>
+              <select id="desk-topic" name="topic">
+                <option value="house_viewing">Viewing a house</option>
+                <option value="support">Support and grants</option>
+                <option value="trial_stay">A trial stay</option>
+                <option value="schools_and_childcare">Schools and childcare</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="desk-house">House</label>
+              <select id="desk-house" name="houseId">
+                <option value="">None</option>
+                <option value="SM-02">SM-02</option>
+                <option value="SM-05">SM-05</option>
+                <option value="SM-08">SM-08</option>
+                <option value="SM-09">SM-09</option>
+                <option value="SM-12">SM-12</option>
+                <option value="SM-15">SM-15</option>
+              </select>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>How to talk</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="format" value="online" checked> Online call</label>
+              <label><input type="radio" name="format" value="phone"> Phone call</label>
+              <label><input type="radio" name="format" value="visit"> Visit the desk</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="desk-situation">Your situation <small>(optional)</small></label>
+            <textarea id="desk-situation" name="situation" maxlength="200" placeholder="such as: Two adults and two children, moving from Tokyo next spring"></textarea>
+          </div>
+          <div class="field">
+            <label for="desk-question">Your question <small>(optional)</small></label>
+            <textarea id="desk-question" name="question" maxlength="300"></textarea>
+          </div>
+          <fieldset class="details">
+            <legend>Your details, for the desk only</legend>
+            <div class="field-pair">
+              <div class="field">
+                <label for="desk-name">Name</label>
+                <input id="desk-name" name="name" autocomplete="name" maxlength="80">
+              </div>
+              <div class="field">
+                <label for="desk-email">Email</label>
+                <input id="desk-email" name="email" type="email" autocomplete="email" maxlength="120">
+              </div>
+            </div>
+            <div class="field">
+              <label for="desk-phone">Phone <small>(optional)</small></label>
+              <input id="desk-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+            </div>
+          </fieldset>
+          <button class="primary" type="submit">Send to the desk</button>
+          <div id="desk-result" aria-live="polite"></div>
+        </form>
+        <aside class="card inbox" aria-labelledby="inbox-title">
+          <div class="inbox-head">
+            <h3 id="inbox-title">Desk inbox <span class="chip plain">demo</span></h3>
+            <span class="inbox-count" id="desk-inbox-count">0</span>
+          </div>
+          <p class="fineprint">This demo town has no server. What you send stays in this browser and shows here exactly as the desk would get it, wherever you sent it from.</p>
+          <ol class="inbox-list" id="desk-inbox-list"></ol>
+          <button type="button" class="secondary small" id="desk-inbox-clear">Clear the demo inbox</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="assistant-heading">
+      <div id="assistant" class="assistant card assistant-card">
+        <p class="eyebrow">Assistant</p>
+        <h2 id="assistant-heading">Ask Shiomi City</h2>
+        <p>Tell it about your household. It finds houses that fit, works out your support with the town's rules, and fills in the desk form for you. It never asks for your name.</p>
+        <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div>
+        <p class="footer-name">Shiomi City <span lang="ja">汐見市</span></p>
+        <p class="fineprint">A fictional town, made to show how a real one could publish its akiya bank and its support rules as an agentic site. Its people, houses and prices are invented. Its rules are modelled on Japan's relocation support for 2026, which differs from town to town.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://hidetohiranuma.github.io/engawa/">Compare towns on Engawa</a></li>
+        <li><a href="js/town-data.js">This town's rules as code</a></li>
+        <li><a href="agent-manifest.json">Agent manifest</a></li>
+        <li><a href="https://github.com/HIDETOHIRANUMA/engawa">Publish your own town</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
